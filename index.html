@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-pnigT6xso6segi6Okf1l4pUYjQdMwzy5tvZLFYkPGPU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#07060f" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="Gloomwood" />
+  <title>Gloomwood</title>
+  <script>
+    // Safety net: if the game script cannot load (an outdated offline copy pointing at a removed file),
+    // throw the offline copy away once and reload from the server. Saves (localStorage) are not touched.
+    window.addEventListener('error', function (e) {
+      var t = e.target;
+      if (!t || t.tagName !== 'SCRIPT' || !navigator.onLine) return;
+      try { if (sessionStorage.getItem('gw_recover')) return; sessionStorage.setItem('gw_recover', '1'); } catch (_) { return; }
+      var reload = function () { location.reload(); };
+      Promise.all([
+        navigator.serviceWorker ? navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); }) : 0,
+        window.caches ? caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }) : 0
+      ]).then(reload, reload);
+    }, true);
+  </script>
+  <script type="module" crossorigin src="./assets/index-B3IFdTbM.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-FUtTwtnl.css">
+</head>
+<body>
+  <div id="game"></div>
+  <div id="vignette"></div>
+  <div id="ui"></div>
+</body>
+</html>
